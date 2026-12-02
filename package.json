@@ -1,12 +1,12 @@
 {
-  "name": "airplane-model-store3-state2",
-  "homepage": "https://antonskripka.github.io/airplane-model-store3-state2/",
+  "name": "airplane-model-store3-state2-form1",
+  "homepage": "https://antonskripka.github.io/airplane-model-store3-state2-form1/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=/airplane-model-store3-state2/",
+    "build": "vite build --base=/airplane-model-store3-state2-form1/",
     "lint": "oxlint",
     "preview": "vite preview"
   },
