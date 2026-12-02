@@ -13,7 +13,8 @@ import {
   AppFiltration2,
   AppFiltration3,
   AppFiltration4,
-  AppColorBox
+  AppColorBox,
+  AppUncontrolledElementsForm
 } from '@/components/App';
 
 //todo: var.1  Підключення Normalize (npm i normalize.css)
@@ -29,13 +30,14 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2-form1">
       <ThemeProvider theme={theme}>
-        <App />
+        {/* <App /> */}
         {/* <AppCounter /> */}
         {/* <AppFiltration1 /> */}
         {/* <AppFiltration2 /> */}
         {/* <AppFiltration3 /> */}
         {/* <AppFiltration4 /> */}
         {/* <AppColorBox /> */}
+        <AppUncontrolledElementsForm onSubmit={values => console.log(values)} />
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode >
