@@ -14,7 +14,9 @@ import {
   AppFiltration3,
   AppFiltration4,
   AppColorBox,
-  AppUncontrolledElementsForm
+  AppUncontrolledElementsForm,
+  AppControlledElementsForm,
+  AppComplexForm
 } from '@/components/App';
 
 //todo: var.1  Підключення Normalize (npm i normalize.css)
@@ -37,7 +39,9 @@ createRoot(document.getElementById('root')).render(
         {/* <AppFiltration3 /> */}
         {/* <AppFiltration4 /> */}
         {/* <AppColorBox /> */}
-        <AppUncontrolledElementsForm onSubmit={values => console.log(values)} />
+        {/* <AppUncontrolledElementsForm onSubmit={values => console.log(values)} /> */}
+        {/* <AppControlledElementsForm /> */}
+        <AppComplexForm onSubmit={values => console.log(values)} />
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode >

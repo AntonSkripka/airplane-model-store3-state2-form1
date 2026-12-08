@@ -6,3 +6,5 @@ export * from './AppFiltration3';
 export * from './AppFiltration4';
 export * from './AppColorBox.jsx';
 export * from './AppUncontrolledElementsForm.jsx';
+export * from './AppControlledElementsForm.jsx';
+export * from './AppComplexForm.jsx'
