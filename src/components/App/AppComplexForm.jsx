@@ -6,10 +6,12 @@
 import React, { Component } from "react";
 import { ComplexForm } from "../ComplexForm/ComplexForm";
 import { ComplexFormGenerationID } from "../ComplexFormsGenerationID/ComplexFormGenerationID";
+import { ComplexFormsGenerationIDRadioButton } from "../ComplexFormsGenerationIDRadioButton/ComplexFormsGenerationIDRadioButton";
 import css from "./AppUncontrolledElementsForm.module.css";
 const INITIAL_STATE = {
   inputLogin: "",
   inputPassword: "",
+  experience: "junior"
 };
 
 
@@ -77,18 +79,21 @@ export class AppComplexForm extends Component {
     const {
       inputLogin,
       inputPassword,
+      experience
     } = this.state;
 
     console.log("----------------------------------------------");
     console.log("✅Значення в App formInputLogin:", inputLogin);
     console.log("✅Значення в App formInputPassword:", inputPassword);
+    console.log("✅Значення в App formexperience:", experience);
     console.log("______________________________________________");
 
     return (
       <>
       {/* <ComplexForm onSubmit={this.onSubmitForm} /> */}
-      <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
-      <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
+      {/* <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
+      <ComplexFormGenerationID onSubmit={this.onSubmitForm} /> */}
+      <ComplexFormsGenerationIDRadioButton onSubmit={this.onSubmitForm}/>
       </>
     )
   }
