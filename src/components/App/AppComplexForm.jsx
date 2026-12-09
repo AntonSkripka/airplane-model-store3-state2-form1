@@ -7,11 +7,13 @@ import React, { Component } from "react";
 import { ComplexForm } from "../ComplexForm/ComplexForm";
 import { ComplexFormGenerationID } from "../ComplexFormsGenerationID/ComplexFormGenerationID";
 import { ComplexFormsGenerationIDRadioButton } from "../ComplexFormsGenerationIDRadioButton/ComplexFormsGenerationIDRadioButton";
+import { ComplexFormsGenerationIDRadioButtonCheckboxesSelect } from "../ComplexFormsGenerationIDRadioButtonCheckboxesSelect/ComplexFormsGenerationIDRadioButtonCheckboxesSelect";
 import css from "./AppUncontrolledElementsForm.module.css";
 const INITIAL_STATE = {
   inputLogin: "",
   inputPassword: "",
-  experience: "junior"
+  experience: "junior",
+  age: ""
 };
 
 
@@ -79,13 +81,15 @@ export class AppComplexForm extends Component {
     const {
       inputLogin,
       inputPassword,
-      experience
+      experience,
+      age
     } = this.state;
 
     console.log("----------------------------------------------");
     console.log("✅Значення в App formInputLogin:", inputLogin);
     console.log("✅Значення в App formInputPassword:", inputPassword);
     console.log("✅Значення в App formexperience:", experience);
+    console.log("✅Значення в App formage:", age);
     console.log("______________________________________________");
 
     return (
@@ -93,7 +97,8 @@ export class AppComplexForm extends Component {
       {/* <ComplexForm onSubmit={this.onSubmitForm} /> */}
       {/* <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
       <ComplexFormGenerationID onSubmit={this.onSubmitForm} /> */}
-      <ComplexFormsGenerationIDRadioButton onSubmit={this.onSubmitForm}/>
+      {/* <ComplexFormsGenerationIDRadioButton onSubmit={this.onSubmitForm}/> */}
+      <ComplexFormsGenerationIDRadioButtonCheckboxesSelect onSubmit={this.onSubmitForm}/>
       </>
     )
   }
