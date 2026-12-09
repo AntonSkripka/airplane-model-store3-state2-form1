@@ -5,6 +5,7 @@
 
 import React, { Component } from "react";
 import { ComplexForm } from "../ComplexForm/ComplexForm";
+import { ComplexFormGenerationID } from "../ComplexFormsGenerationID/ComplexFormGenerationID";
 import css from "./AppUncontrolledElementsForm.module.css";
 const INITIAL_STATE = {
   inputLogin: "",
@@ -84,7 +85,11 @@ export class AppComplexForm extends Component {
     console.log("______________________________________________");
 
     return (
-      <ComplexForm onSubmit={this.onSubmitForm} />
+      <>
+      {/* <ComplexForm onSubmit={this.onSubmitForm} /> */}
+      <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
+      <ComplexFormGenerationID onSubmit={this.onSubmitForm} />
+      </>
     )
   }
 };
