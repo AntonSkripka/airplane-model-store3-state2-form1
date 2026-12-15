@@ -3,6 +3,7 @@ import { Component } from 'react';
 import Section from '@/components/Section/Section.jsx';
 import PlanesList from "@/components/PlanesList/PlanesList"
 import { Filter } from '../Filter/Filter';
+import { Sorter } from '../Sorter/Sorter';
 
 import { arrOfModels } from '@/utils';
 // import planes from '@/json/planes.json';
@@ -31,7 +32,9 @@ export class App extends Component {
         // isHelicoptersOn: false,
         // isAllOn: false,
         backgroundColor: "green",
-        activeButton: "all"
+        activeButton: "all",
+        sortedAircraftsArray: aircrafts,
+        isArrayEmpty: false
     };
 
     //! 2.localStorage - Створення запису в localStorage під час першого запуску якщо його немає
@@ -40,6 +43,7 @@ export class App extends Component {
         if (!saved) {
             localStorage.setItem("selectedBox", JSON.stringify([]));
         }
+        this.setState({sortedAircraftsArray: this.state.aircraftsArray});
     };
 
     //! 3.localStorage - Оновлення(синхронізація) localStorage при кожній зміні selectedButtonsIdx
@@ -49,6 +53,9 @@ export class App extends Component {
                 "selectedBox",
                 JSON.stringify(this.state.box)
             );
+        }
+        if (prevState.aircraftsArray != this.state.aircraftsArray) {
+            this.setState({sortedAircraftsArray: this.state.aircraftsArray});
         }
     };
 
@@ -129,9 +136,32 @@ export class App extends Component {
         }
     };
 
+    sortAircraftsInput = (value) => {
+        console.log(value);
+        this.setState({
+            sortedAircraftsArray: this.state.aircraftsArray.filter(item => item.name.brief.startsWith(value))
+        }, 
+        () => {
+            if (!this.state.sortedAircraftsArray.length) {
+                this.setState({isArrayEmpty: true});
+            } else {
+                this.setState({isArrayEmpty: false});
+            }
+        })
+        return value;
+    }
+
+    checkIfPageIsBox = () => {
+        if (this.state.isArrayEmpty) {
+            return "Нічого не знайдено";
+        } else {
+            return "Додайте товар до кошику";
+        }
+    }
+
     render() {
         const {
-            aircraftsArray,
+            sortedAircraftsArray,
             title,
             // isPlanesOn, 
             // isHelicoptersOn, 
@@ -140,8 +170,8 @@ export class App extends Component {
             activeButton,
             box,
         } = this.state;
-        const numOfAircrafts = aircraftsArray.length;
-        let numOfModels = arrOfModels(aircraftsArray);
+        const numOfAircrafts = sortedAircraftsArray.length;
+        let numOfModels = arrOfModels(sortedAircraftsArray);
         console.log("-------------------- props & state --------------------");
         console.log("🔢aircrafts:", aircrafts);
         console.log("🔢background:", backgroundColor);
@@ -179,6 +209,8 @@ export class App extends Component {
                     <PlanesList items={aircrafts} />
                 </Section> */}
 
+                {((this.state.title === "Кошик") && (numOfAircrafts === 0)) && (!this.state.isArrayEmpty) ? "" : <Sorter inputValue={this.sortAircraftsInput}/>}
+
                 {/* //! Всі */}
                 <Section
                     // isOn={isAllOn}
@@ -187,7 +219,7 @@ export class App extends Component {
                     numOfAircrafts={numOfAircrafts} // Кількість ЛА в магазині
                     numOfModels={numOfModels} // Кількість моделей в магазині
                 >
-                    {numOfAircrafts ? <PlanesList items={aircraftsArray} box={box} setIdBox={this.setIdBox} /> : "Нічого не вибрано"}
+                    {numOfAircrafts ? <PlanesList items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
                 </Section>
             </>
         )
