@@ -181,6 +181,7 @@ export class App extends Component {
         } = this.state;
         const numOfAircrafts = sortedAircraftsArray.length;
         let numOfModels = arrOfModels(sortedAircraftsArray);
+        const isEmptyBox = activeButton === "box" && box.length === 0;
         console.log("-------------------- props & state --------------------");
         console.log("🔢aircrafts:", aircrafts);
         console.log("🔢background:", backgroundColor);
@@ -221,12 +222,12 @@ export class App extends Component {
 
                 <Sorter 
                 inputValue={this.sortAircraftsInput} 
-                isNotRender={activeButton === "box" && !numOfAircrafts}
+                isNotRender={isEmptyBox}
                 clearTrigger={clearInputCounter}
                 />
 
                 {/* //! Всі */}
-                {!(activeButton === "box" && !numOfAircrafts) ? (
+                {!isEmptyBox ? (
                     <Section
                         // isOn={isAllOn}
                         title={title}
@@ -236,7 +237,7 @@ export class App extends Component {
                     >
                         {numOfAircrafts ? <PlanesList items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
                     </Section>
-                ) : ("Додайте товар до кошику")}
+                ) : this.checkIfPageIsBox()}
             </>
         )
     }
