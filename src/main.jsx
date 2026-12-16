@@ -29,7 +29,7 @@ import './index.css'; //! підключення Normalize і Reset CSS
 
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  // <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2-form1">
       <ThemeProvider theme={theme}>
         <App />
@@ -44,7 +44,7 @@ createRoot(document.getElementById('root')).render(
         {/* <AppComplexForm onSubmit={values => console.log(values)} /> */}
       </ThemeProvider>
     </BrowserRouter>
-  </StrictMode >
+  // </StrictMode >
 );
 
 

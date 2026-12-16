@@ -34,7 +34,8 @@ export class App extends Component {
         backgroundColor: "green",
         activeButton: "all",
         sortedAircraftsArray: aircrafts,
-        isArrayEmpty: false
+        isArraySorted: false,
+        clearInputCounter: 0
     };
 
     //! 2.localStorage - Створення запису в localStorage під час першого запуску якщо його немає
@@ -61,50 +62,55 @@ export class App extends Component {
 
     setAll = () => {
         console.log("Кнопка All")
-        this.setState({
+        this.setState((prevState) => ({
             aircraftsArray: aircrafts,
             title: "Магазин літальних апаратів",
             backgroundColor: "green",
-            activeButton: "all"
-        });
+            activeButton: "all",
+            clearInputCounter: prevState.clearInputCounter + 1
+        }));
     }
     setPlanes = () => {
         console.log("Кнопка Planes")
-        this.setState({
+        this.setState((prevState) => ({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "plane"),
             title: "Магазин літаків",
             backgroundColor: "yellow",
-            activeButton: "planes"
-        });
+            activeButton: "planes",
+            clearInputCounter: prevState.clearInputCounter + 1
+        }));
     }
     setBiplanes = () => {
         console.log("Кнопка biplanes")
-        this.setState({
+        this.setState((prevState) => ({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "biplane"),
             title: "Магазин біпланів",
             backgroundColor: "pink",
-            activeButton: "biplanes"
-        });
+            activeButton: "biplanes",
+            clearInputCounter: prevState.clearInputCounter + 1
+        }));
     }
 
     setHelicopters = () => {
         console.log("Кнопка helicopters")
-        this.setState({
+        this.setState((prevState) => ({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "helicopter"),
             title: "Магазин гелікоптерів",
             backgroundColor: "lightblue",
-            activeButton: "helicopters"
-        });
+            activeButton: "helicopters",
+            clearInputCounter: prevState.clearInputCounter + 1
+        }));
     }
 
     setBox = () => {
         console.log("Кнопка box")
-        this.setState({
+        this.setState((prevState) => ({
             aircraftsArray: aircrafts.filter(item => this.state.box.includes(item.id)),
             title: "Кошик",
             backgroundColor: "orange",
-            activeButton: "box"
-        });
+            activeButton: "box",
+            clearInputCounter: prevState.clearInputCounter + 1
+        }));
     }
 
     setIdBox = (id, box) => {
@@ -142,17 +148,19 @@ export class App extends Component {
             sortedAircraftsArray: this.state.aircraftsArray.filter(item => item.name.brief.startsWith(value))
         }, 
         () => {
-            if (!this.state.sortedAircraftsArray.length) {
-                this.setState({isArrayEmpty: true});
-            } else {
-                this.setState({isArrayEmpty: false});
-            }
+            // if (!this.state.sortedAircraftsArray.length) {
+            //     this.setState({isArrayEmpty: true});
+            // } else {
+            //     this.setState({isArrayEmpty: false});
+            // }
+            if (value != "") {this.setState({isArraySorted: true})} 
+            else {this.setState({isArraySorted: false});}
         })
         return value;
     }
 
     checkIfPageIsBox = () => {
-        if (this.state.isArrayEmpty) {
+        if (this.state.isArraySorted) {
             return "Нічого не знайдено";
         } else {
             return "Додайте товар до кошику";
@@ -169,6 +177,7 @@ export class App extends Component {
             backgroundColor,
             activeButton,
             box,
+            clearInputCounter
         } = this.state;
         const numOfAircrafts = sortedAircraftsArray.length;
         let numOfModels = arrOfModels(sortedAircraftsArray);
@@ -177,6 +186,7 @@ export class App extends Component {
         console.log("🔢background:", backgroundColor);
         console.log("🔢title:", title);
         console.log("Масив айді обраних елементів:", box);
+        console.log(clearInputCounter);
         console.log("-------------------------------------------------------");
 
         return (
@@ -209,7 +219,11 @@ export class App extends Component {
                     <PlanesList items={aircrafts} />
                 </Section> */}
 
-                {((this.state.title === "Кошик") && (numOfAircrafts === 0)) && (!this.state.isArrayEmpty) ? "" : <Sorter inputValue={this.sortAircraftsInput}/>}
+                <Sorter 
+                inputValue={this.sortAircraftsInput} 
+                isNotRender={false}
+                clearTrigger={clearInputCounter}
+                />
 
                 {/* //! Всі */}
                 <Section
