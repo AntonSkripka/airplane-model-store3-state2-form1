@@ -221,20 +221,22 @@ export class App extends Component {
 
                 <Sorter 
                 inputValue={this.sortAircraftsInput} 
-                isNotRender={false}
+                isNotRender={activeButton === "box" && !numOfAircrafts}
                 clearTrigger={clearInputCounter}
                 />
 
                 {/* //! Всі */}
-                <Section
-                    // isOn={isAllOn}
-                    title={title}
-                    color={backgroundColor}
-                    numOfAircrafts={numOfAircrafts} // Кількість ЛА в магазині
-                    numOfModels={numOfModels} // Кількість моделей в магазині
-                >
-                    {numOfAircrafts ? <PlanesList items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
-                </Section>
+                {!(activeButton === "box" && !numOfAircrafts) ? (
+                    <Section
+                        // isOn={isAllOn}
+                        title={title}
+                        color={backgroundColor}
+                        numOfAircrafts={numOfAircrafts} // Кількість ЛА в магазині
+                        numOfModels={numOfModels} // Кількість моделей в магазині
+                    >
+                        {numOfAircrafts ? <PlanesList items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
+                    </Section>
+                ) : ("Додайте товар до кошику")}
             </>
         )
     }

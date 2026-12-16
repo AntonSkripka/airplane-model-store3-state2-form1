@@ -5,18 +5,12 @@ export class Sorter extends Component {
     //! Локальний state компонента
     state = {
         inputSearchValue: "",
-        isNotRender: this.props.isNotRender,
     };
 
     componentDidUpdate(prevProps) {
         if (prevProps.clearTrigger !== this.props.clearTrigger) {
             this.setState({ inputSearchValue: "" });
         }
-        // if (this.props.isNotRender !== prevProps.isNotRender) {
-        //     this.setState({
-        //         isNotRender: this.props.isNotRender
-        //     })
-        // }
     }
 
     inputHandleChange = (e) => {
@@ -32,10 +26,9 @@ export class Sorter extends Component {
     render() {
         const { 
             inputSearchValue,
-            isNotRender,
          } = this.state;
         console.log(this.props.clearTrigger);
-        if (isNotRender) return "";
+        if (this.props.isNotRender) return null;
         // if (isNeedToClear) this.toClear();
 
         return (
