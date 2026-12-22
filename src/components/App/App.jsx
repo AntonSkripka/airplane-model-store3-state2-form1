@@ -9,6 +9,7 @@ import { arrOfModels } from '@/utils';
 // import planes from '@/json/planes.json';
 // import helicopters from '@/json/helicopters.json';
 import aircrafts from "@/json/aircrafts.json";
+import { fi } from 'date-fns/locale';
 //! Приклад початкового сортування на ім'я (за полем name.brief)
 aircrafts.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
     //! Сортування, в якому моделі, яких немає в наявності знаходяться в кінці списку
@@ -44,7 +45,7 @@ export class App extends Component {
         if (!saved) {
             localStorage.setItem("selectedBox", JSON.stringify([]));
         }
-        this.setState({sortedAircraftsArray: this.state.aircraftsArray});
+        this.setState({ sortedAircraftsArray: this.state.aircraftsArray });
     };
 
     //! 3.localStorage - Оновлення(синхронізація) localStorage при кожній зміні selectedButtonsIdx
@@ -56,7 +57,7 @@ export class App extends Component {
             );
         }
         if (prevState.aircraftsArray != this.state.aircraftsArray) {
-            this.setState({sortedAircraftsArray: this.state.aircraftsArray});
+            this.setState({ sortedAircraftsArray: this.state.aircraftsArray });
         }
     };
 
@@ -130,7 +131,7 @@ export class App extends Component {
             (prevState) => ({
                 box: [...prevState.box, id].sort((a, b) => a.localeCompare(b))
             }),
-            this.checkCardPage 
+            this.checkCardPage
         );
     };
 
@@ -142,21 +143,74 @@ export class App extends Component {
         }
     };
 
-    sortAircraftsInput = (value) => {
-        console.log(value);
-        this.setState({
-            sortedAircraftsArray: this.state.aircraftsArray.filter(item => item.name.brief.startsWith(value))
-        }, 
-        () => {
-            // if (!this.state.sortedAircraftsArray.length) {
-            //     this.setState({isArrayEmpty: true});
-            // } else {
-            //     this.setState({isArrayEmpty: false});
-            // }
-            if (value != "") {this.setState({isArraySorted: true})} 
-            else {this.setState({isArraySorted: false});}
-        })
-        return value;
+    findOwner = (obj, target) => {
+        if (!obj || typeof obj !== "object") return null;
+        if (Object.hasOwn(obj, target)) return obj;
+
+        for (const value of Object.values(obj)) {
+            const owner = this.findOwner(value, target);
+            if (owner) return owner;
+        }
+
+        return null;
+    }
+
+    sortAircraftsInput = (prevState, { radioButtonValue, inputSearchValue } = values) => {
+        console.log(radioButtonValue, inputSearchValue);
+        // const owner = this.findOwner(this.state.aircraftsArray, radioButtonValue);
+        // if (owner) {
+        if (prevState.radioButtonValue !== radioButtonValue) {
+        this.setState((prevState) => ({
+            sortedAircraftsArray: this.state.aircraftsArray,
+            clearInputCounter: prevState.clearInputCounter + 1
+        }),
+            () => {
+                // if (!this.state.sortedAircraftsArray.length) {
+                //     this.setState({isArrayEmpty: true});
+                // } else {
+                //     this.setState({isArrayEmpty: false});
+                // }
+                if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
+                else { this.setState({ isArraySorted: false }); }
+            })
+        } else {
+            this.setState((prevState) => ({
+            sortedAircraftsArray: this.state.aircraftsArray.filter(item => {
+                const owner = this.findOwner(item, radioButtonValue);
+                console.log(owner);
+                const fieldValue = owner?.[radioButtonValue];
+                if (typeof fieldValue === "object") {
+                    console.log(fieldValue);
+                    return (
+                        fieldValue.join().toLowerCase().includes(inputSearchValue.toLowerCase())
+                    )
+                }
+                if (radioButtonValue === "nickname") {
+                    return (
+                        fieldValue.toLowerCase().includes(inputSearchValue.toLowerCase())
+                    )
+                }
+
+                console.log(fieldValue);
+                return (
+                    fieldValue.toString().toLowerCase().startsWith(inputSearchValue.toLowerCase())
+                )
+            // clearInputCounter: prevState.clearInputCounter + 1
+            })
+        }),
+            () => {
+                // if (!this.state.sortedAircraftsArray.length) {
+                //     this.setState({isArrayEmpty: true});
+                // } else {
+                //     this.setState({isArrayEmpty: false});
+                // }
+                if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
+                else { this.setState({ isArraySorted: false }); }
+            })
+        }
+
+        return 0;
+        // }
     }
 
     checkIfPageIsBox = () => {
@@ -220,10 +274,10 @@ export class App extends Component {
                     <PlanesList items={aircrafts} />
                 </Section> */}
 
-                <Sorter 
-                inputValue={this.sortAircraftsInput} 
-                isNotRender={isEmptyBox}
-                clearTrigger={clearInputCounter}
+                <Sorter
+                    inputValue={this.sortAircraftsInput}
+                    isNotRender={isEmptyBox}
+                    clearTrigger={clearInputCounter}
                 />
 
                 {/* //! Всі */}

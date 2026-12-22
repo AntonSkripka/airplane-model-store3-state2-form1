@@ -5,6 +5,7 @@ export class Sorter extends Component {
     //! Локальний state компонента
     state = {
         inputSearchValue: "",
+        radioButtonValue: "brief"
     };
 
     componentDidUpdate(prevProps) {
@@ -14,7 +15,13 @@ export class Sorter extends Component {
     }
 
     inputHandleChange = (e) => {
-        this.setState({inputSearchValue: e.currentTarget.value}, () => this.props.inputValue(this.state.inputSearchValue));
+        let savePrevState;
+        this.setState((prevState) => {
+            savePrevState = prevState; 
+            console.log(e);
+            return { [e.target.name]: e.target.value }
+            },
+            () => this.props.inputValue(savePrevState, this.state));
     }
 
     // toClear = () => {
@@ -24,9 +31,10 @@ export class Sorter extends Component {
     // }
 
     render() {
-        const { 
+        const {
             inputSearchValue,
-         } = this.state;
+            radioButtonValue
+        } = this.state;
         console.log(this.props.clearTrigger);
         if (this.props.isNotRender) return null;
         // if (isNeedToClear) this.toClear();
@@ -36,8 +44,51 @@ export class Sorter extends Component {
                 <h3 className={css.formTitle}>
                     Вибір параметра для пошуку/фільтрації:
                 </h3>
+                <div className="formRadioButton">
+                <label>
+                    <input
+                        type="radio"
+                        name="radioButtonValue"
+                        value="brief"
+                        onChange={this.inputHandleChange}
+                        checked={"brief" === radioButtonValue}
+                    />
+                    Назва
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="radioButtonValue"
+                        value="nickname"
+                        onChange={this.inputHandleChange}
+                        checked={"nickname" === radioButtonValue}
+                    />
+                    Прізвисько
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="radioButtonValue"
+                        value="countries"
+                        onChange={this.inputHandleChange}
+                        checked={"countries" === radioButtonValue}
+                    />
+                    Країна виробник
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="radioButtonValue"
+                        value="year"
+                        onChange={this.inputHandleChange}
+                        checked={"year" === radioButtonValue}
+                    />
+                    Рік випуску
+                </label>
+                </div>
                 <input
                     className={css.inputSearch}
+                    name="inputSearchValue"
                     value={inputSearchValue}
                     onChange={this.inputHandleChange}
                 />

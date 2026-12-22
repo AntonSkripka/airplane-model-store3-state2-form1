@@ -9,7 +9,7 @@ import { FcTrademark } from "react-icons/fc";
 //? nameFull - <FcTrademark /> - Повна назва
 //? type - <GiArmoredBoomerang /> - бумеранг, <GiCommercialAirplane /> - літак- Тип
 //? nickname - <GiCeremonialMask /> маска1, <GiCurlyMask /> маска2  - Прізвисько
-//? country - <AiOutlineFlag /> - прапор, <CiGlobe /> - глобус - Країна виробник
+//? countries - <AiOutlineFlag /> - прапор, <CiGlobe /> - глобус - Країна виробник
 //? year - <AiOutlineClockCircle /> - годинник - Рік випуску
 //? duration - <TbClockHour4Filled /> - годинник - Тривалість виробництва(в роках)
 //? price - <CiBadgeDollar/> - $, <AiOutlineDollarCircle /> - $ - Ціна
@@ -84,7 +84,7 @@ export default function PlaneItem({
     nickname,
 
     year,
-    country,
+    countries,
     type,
     price,
     description,
@@ -118,7 +118,7 @@ export default function PlaneItem({
             <TextFieldStyled><FcTrademark size={iconSize.md} className={css.icon} />Повна назва: <TextFieldValueStyled>{fullTitle}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><GiArmoredBoomerang size={iconSize.md} className={css.icon} />Тип: <TextFieldValueStyled><GiCommercialAirplane />{type}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><GiCeremonialMask size={iconSize.md} className={css.icon} />Прізвисько: <TextFieldValueStyled>{nickname}</TextFieldValueStyled></TextFieldStyled>
-            <TextFieldStyled><AiOutlineFlag size={iconSize.md} className={css.icon} />Країна виробник: <TextFieldValueStyled>{country}</TextFieldValueStyled></TextFieldStyled>
+            <TextFieldStyled><AiOutlineFlag size={iconSize.md} className={css.icon} />Країна виробник: <TextFieldValueStyled>{countries.join(', ')}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><AiOutlineClockCircle size={iconSize.md} className={css.icon} />Рік випуску: <TextFieldValueStyled>{year}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><TbClockHour4Filled size={iconSize.md} className={css.icon} />Тривалість виробництва(в роках): <TextFieldValueStyled>{getManufacturingYears(startM, endM)}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><TbClockHour4Filled size={iconSize.md} className={css.icon} />Актуальність: <TextFieldValueStyled>{(year >= 2000) ? "сучасний" : "минуле століття"}</TextFieldValueStyled></TextFieldStyled>

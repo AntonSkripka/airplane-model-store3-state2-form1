@@ -91,7 +91,7 @@ export default function PlanesList({ items, box, setIdBox }) {
                         fullTitle={item.name.full}
                         nickname={item.name.nickname}
 
-                        country={item.info.country}
+                        countries={item.info.countries}
                         type={item.info.type}
                         description={item.info.description}
                         price={item.info.price}
