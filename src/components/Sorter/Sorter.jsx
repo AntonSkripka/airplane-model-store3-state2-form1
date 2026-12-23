@@ -5,12 +5,28 @@ export class Sorter extends Component {
     //! Локальний state компонента
     state = {
         inputSearchValue: "",
-        radioButtonValue: "brief"
+        radioButtonValue: "brief",
+        placeholderInput: "Введіть назву ЛА"
     };
 
     componentDidUpdate(prevProps) {
         if (prevProps.clearTrigger !== this.props.clearTrigger) {
             this.setState({ inputSearchValue: "" });
+        }
+    }
+
+    updatePlaceholer = (radioValue) => {
+        switch (radioValue) {
+            case "brief": 
+                return "Введіть назву ЛА";
+            case "nickname":
+                return "Введіть прізвисько ЛА";
+            case "countries":
+                return  "Введіть країну виробник ЛА";
+            case "year":
+                return "Введіть рік випуску ЛА";
+            default:
+                return "Введіть назву ЛА";
         }
     }
 
@@ -21,7 +37,10 @@ export class Sorter extends Component {
             console.log(e);
             return { [e.target.name]: e.target.value }
             },
-            () => this.props.inputValue(savePrevState, this.state));
+            () => {
+                this.props.inputValue(savePrevState, this.state);
+                this.setState({placeholderInput: this.updatePlaceholer(this.state.radioButtonValue)});
+            });
     }
 
     // toClear = () => {
@@ -33,7 +52,8 @@ export class Sorter extends Component {
     render() {
         const {
             inputSearchValue,
-            radioButtonValue
+            radioButtonValue,
+            placeholderInput
         } = this.state;
         console.log(this.props.clearTrigger);
         if (this.props.isNotRender) return null;
@@ -91,6 +111,7 @@ export class Sorter extends Component {
                     name="inputSearchValue"
                     value={inputSearchValue}
                     onChange={this.inputHandleChange}
+                    placeholder={placeholderInput}
                 />
             </div>
 
