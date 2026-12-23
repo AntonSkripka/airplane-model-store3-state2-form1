@@ -1,5 +1,5 @@
 import { Component } from 'react';
-
+import debounce from "lodash.debounce"; //! 2.Імпорт:
 import Section from '@/components/Section/Section.jsx';
 import PlanesList from "@/components/PlanesList/PlanesList"
 import { Filter } from '../Filter/Filter';
@@ -59,6 +59,10 @@ export class App extends Component {
         if (prevState.aircraftsArray != this.state.aircraftsArray) {
             this.setState({ sortedAircraftsArray: this.state.aircraftsArray });
         }
+    };
+
+    componentWillUnmount() {
+        this.debounceSortAircraftInput.cancel();
     };
 
     setAll = () => {
@@ -155,59 +159,69 @@ export class App extends Component {
         return null;
     }
 
+    inputSortForDebounce = (prevState, radioButtonValue, inputSearchValue) => {
+        if (prevState.radioButtonValue !== radioButtonValue) {
+            this.setState((prevState) => ({
+                sortedAircraftsArray: this.state.aircraftsArray,
+                clearInputCounter: prevState.clearInputCounter + 1
+            }),
+                () => {
+                    // if (!this.state.sortedAircraftsArray.length) {
+                    //     this.setState({isArrayEmpty: true});
+                    // } else {
+                    //     this.setState({isArrayEmpty: false});
+                    // }
+                    if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
+                    else { this.setState({ isArraySorted: false }); }
+                })
+        } else {
+            this.setState((prevState) => ({
+                sortedAircraftsArray: this.state.aircraftsArray.filter(item => {
+                    const owner = this.findOwner(item, radioButtonValue);
+                    console.log(owner);
+                    const fieldValue = owner?.[radioButtonValue];
+                    if (typeof fieldValue === "object") {
+                        console.log(fieldValue);
+                        return (
+                            fieldValue.join().toLowerCase().includes(inputSearchValue.toLowerCase())
+                        )
+                    }
+                    if (radioButtonValue === "nickname") {
+                        return (
+                            fieldValue.toLowerCase().includes(inputSearchValue.toLowerCase())
+                        )
+                    }
+
+                    console.log(fieldValue);
+                    return (
+                        fieldValue.toString().toLowerCase().startsWith(inputSearchValue.toLowerCase())
+                    )
+                    // clearInputCounter: prevState.clearInputCounter + 1
+                })
+            }),
+                () => {
+                    // if (!this.state.sortedAircraftsArray.length) {
+                    //     this.setState({isArrayEmpty: true});
+                    // } else {
+                    //     this.setState({isArrayEmpty: false});
+                    // }
+                    if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
+                    else { this.setState({ isArraySorted: false }); }
+                })
+        }
+    }
+
+    debounceSortAircraftInput =
+        debounce((prevState, radioButtonValue, inputSearchValue) => {
+            console.log("⏰debounce_text",prevState, radioButtonValue, inputSearchValue);
+            this.inputSortForDebounce(prevState, radioButtonValue, inputSearchValue);
+        }, 500);
+
     sortAircraftsInput = (prevState, { radioButtonValue, inputSearchValue } = values) => {
         console.log(radioButtonValue, inputSearchValue);
         // const owner = this.findOwner(this.state.aircraftsArray, radioButtonValue);
         // if (owner) {
-        if (prevState.radioButtonValue !== radioButtonValue) {
-        this.setState((prevState) => ({
-            sortedAircraftsArray: this.state.aircraftsArray,
-            clearInputCounter: prevState.clearInputCounter + 1
-        }),
-            () => {
-                // if (!this.state.sortedAircraftsArray.length) {
-                //     this.setState({isArrayEmpty: true});
-                // } else {
-                //     this.setState({isArrayEmpty: false});
-                // }
-                if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
-                else { this.setState({ isArraySorted: false }); }
-            })
-        } else {
-            this.setState((prevState) => ({
-            sortedAircraftsArray: this.state.aircraftsArray.filter(item => {
-                const owner = this.findOwner(item, radioButtonValue);
-                console.log(owner);
-                const fieldValue = owner?.[radioButtonValue];
-                if (typeof fieldValue === "object") {
-                    console.log(fieldValue);
-                    return (
-                        fieldValue.join().toLowerCase().includes(inputSearchValue.toLowerCase())
-                    )
-                }
-                if (radioButtonValue === "nickname") {
-                    return (
-                        fieldValue.toLowerCase().includes(inputSearchValue.toLowerCase())
-                    )
-                }
-
-                console.log(fieldValue);
-                return (
-                    fieldValue.toString().toLowerCase().startsWith(inputSearchValue.toLowerCase())
-                )
-            // clearInputCounter: prevState.clearInputCounter + 1
-            })
-        }),
-            () => {
-                // if (!this.state.sortedAircraftsArray.length) {
-                //     this.setState({isArrayEmpty: true});
-                // } else {
-                //     this.setState({isArrayEmpty: false});
-                // }
-                if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
-                else { this.setState({ isArraySorted: false }); }
-            })
-        }
+        this.debounceSortAircraftInput(prevState, radioButtonValue, inputSearchValue)
 
         return 0;
         // }

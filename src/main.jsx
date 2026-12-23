@@ -34,7 +34,7 @@ createRoot(document.getElementById('root')).render(
   // <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2-form1">
       <ThemeProvider theme={theme}>
-        {/* <App /> */}
+        <App />
         {/* <AppCounter /> */}
         {/* <AppFiltration1 /> */}
         {/* <AppFiltration2 /> */}
@@ -45,7 +45,7 @@ createRoot(document.getElementById('root')).render(
         {/* <AppControlledElementsForm /> */}
         {/* <AppComplexForm onSubmit={values => console.log(values)} /> */}
         {/* <AppSearchDebounce /> */}
-        <AppSearchDebounceTextBacklight />
+        {/* <AppSearchDebounceTextBacklight /> */}
       </ThemeProvider>
     </BrowserRouter>
   // </StrictMode >
