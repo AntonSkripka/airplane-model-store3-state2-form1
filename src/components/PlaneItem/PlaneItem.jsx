@@ -63,6 +63,39 @@ function onErrorImg(e) {
     e.target.src = defaultImage;
 }
 
+const escapeRegExp = (str) => {
+    return str.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+    );
+};
+
+const highlightTextProtection = (text, keyword) => {
+    if (!keyword) return text;
+
+    const escapedKeyword = escapeRegExp(keyword);
+
+    const regex = new RegExp(
+        `(${escapedKeyword})`,
+        "gi"
+    );
+
+    return text
+        .split(regex)
+        .map((part, index) =>
+            part.toLowerCase() === keyword.toLowerCase()
+                ? (
+                    <span
+                        key={index}
+                        className={css.highlight}
+                    >
+                        {part}
+                    </span>
+                )
+                : part
+        );
+};
+
 // function checkAvailability(realUrl) {
 //     if (!realUrl) {
 //         return 
@@ -93,7 +126,8 @@ export default function PlaneItem({
     startM,
     endM,
 
-    numOfModels
+    numOfModels,
+    needToHighlight
 }) {
     let isInCard = box.includes(id);
     return (
@@ -117,7 +151,7 @@ export default function PlaneItem({
             <img src={url} alt={fullTitle} onError={(e) => onErrorImg(e)} />
             <TextFieldStyled><FcTrademark size={iconSize.md} className={css.icon} />Повна назва: <TextFieldValueStyled>{fullTitle}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><GiArmoredBoomerang size={iconSize.md} className={css.icon} />Тип: <TextFieldValueStyled><GiCommercialAirplane />{type}</TextFieldValueStyled></TextFieldStyled>
-            <TextFieldStyled><GiCeremonialMask size={iconSize.md} className={css.icon} />Прізвисько: <TextFieldValueStyled>{nickname}</TextFieldValueStyled></TextFieldStyled>
+            <TextFieldStyled><GiCeremonialMask size={iconSize.md} className={css.icon} />Прізвисько: <TextFieldValueStyled>{needToHighlight ? highlightTextProtection(nickname, needToHighlight) : nickname}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><AiOutlineFlag size={iconSize.md} className={css.icon} />Країна виробник: <TextFieldValueStyled>{countries.join(', ')}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><AiOutlineClockCircle size={iconSize.md} className={css.icon} />Рік випуску: <TextFieldValueStyled>{year}</TextFieldValueStyled></TextFieldStyled>
             <TextFieldStyled><TbClockHour4Filled size={iconSize.md} className={css.icon} />Тривалість виробництва(в роках): <TextFieldValueStyled>{getManufacturingYears(startM, endM)}</TextFieldValueStyled></TextFieldStyled>
@@ -165,7 +199,7 @@ export default function PlaneItem({
                 type="button"
                 onClick={() => setIdBox(id, box)}
             >
-                    {isInCard ? `❌ Видалити із кошика` : `✅ Додати до кошику`}
+                {isInCard ? `❌ Видалити із кошика` : `✅ Додати до кошику`}
             </ItemButtonStyled>
         </>
     )

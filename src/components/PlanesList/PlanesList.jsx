@@ -35,7 +35,7 @@ import css from "./PlanesList.module.css"; //! CSS-модулі
 //     }
 // }
 
-export default function PlanesList({ items, box, setIdBox }) {
+export default function PlanesList({ items, box, setIdBox, needToHighlight }) {
     const arrayOfModels = arrOfModels(items, false);
     return (
         <PlanesListStyled 
@@ -102,6 +102,8 @@ export default function PlanesList({ items, box, setIdBox }) {
                         endM={item.manufacturing.end}
 
                         numOfModels={arrayOfModels[index]}
+
+                        needToHighlight={needToHighlight}
                     />
                 </PlanesItemStyled>)};
         </PlanesListStyled>

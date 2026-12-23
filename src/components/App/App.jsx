@@ -159,6 +159,8 @@ export class App extends Component {
         return null;
     }
 
+    needToHighlight;
+
     inputSortForDebounce = (prevState, radioButtonValue, inputSearchValue) => {
         if (prevState.radioButtonValue !== radioButtonValue) {
             this.setState((prevState) => ({
@@ -187,9 +189,12 @@ export class App extends Component {
                         )
                     }
                     if (radioButtonValue === "nickname") {
+                        this.needToHighlight = inputSearchValue;
                         return (
                             fieldValue.toLowerCase().includes(inputSearchValue.toLowerCase())
                         )
+                    } else {
+                        this.needToHighlight = undefined;
                     }
 
                     console.log(fieldValue);
@@ -213,7 +218,7 @@ export class App extends Component {
 
     debounceSortAircraftInput =
         debounce((prevState, radioButtonValue, inputSearchValue) => {
-            console.log("⏰debounce_text",prevState, radioButtonValue, inputSearchValue);
+            console.log("⏰debounce_text", prevState, radioButtonValue, inputSearchValue);
             this.inputSortForDebounce(prevState, radioButtonValue, inputSearchValue);
         }, 500);
 
@@ -303,7 +308,7 @@ export class App extends Component {
                         numOfAircrafts={numOfAircrafts} // Кількість ЛА в магазині
                         numOfModels={numOfModels} // Кількість моделей в магазині
                     >
-                        {numOfAircrafts ? <PlanesList items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
+                        {numOfAircrafts ? <PlanesList needToHighlight={this.needToHighlight} items={sortedAircraftsArray} box={box} setIdBox={this.setIdBox} /> : this.checkIfPageIsBox()}
                     </Section>
                 ) : this.checkIfPageIsBox()}
             </>
