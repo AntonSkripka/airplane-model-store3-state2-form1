@@ -16,7 +16,9 @@ import {
   AppColorBox,
   AppUncontrolledElementsForm,
   AppControlledElementsForm,
-  AppComplexForm
+  AppComplexForm,
+  AppSearchDebounce,
+  AppSearchDebounceTextBacklight
 } from '@/components/App';
 
 //todo: var.1  Підключення Normalize (npm i normalize.css)
@@ -32,7 +34,7 @@ createRoot(document.getElementById('root')).render(
   // <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2-form1">
       <ThemeProvider theme={theme}>
-        <App />
+        {/* <App /> */}
         {/* <AppCounter /> */}
         {/* <AppFiltration1 /> */}
         {/* <AppFiltration2 /> */}
@@ -42,6 +44,8 @@ createRoot(document.getElementById('root')).render(
         {/* <AppUncontrolledElementsForm onSubmit={values => console.log(values)} /> */}
         {/* <AppControlledElementsForm /> */}
         {/* <AppComplexForm onSubmit={values => console.log(values)} /> */}
+        {/* <AppSearchDebounce /> */}
+        <AppSearchDebounceTextBacklight />
       </ThemeProvider>
     </BrowserRouter>
   // </StrictMode >

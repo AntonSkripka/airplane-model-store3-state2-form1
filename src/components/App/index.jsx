@@ -7,4 +7,6 @@ export * from './AppFiltration4';
 export * from './AppColorBox.jsx';
 export * from './AppUncontrolledElementsForm.jsx';
 export * from './AppControlledElementsForm.jsx';
-export * from './AppComplexForm.jsx'
+export * from './AppComplexForm.jsx';
+export * from './AppSearchDebounce.jsx';
+export * from './AppSearchDebounceTextBacklight.jsx';
