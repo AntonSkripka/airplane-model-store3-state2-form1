@@ -4,6 +4,7 @@ import Section from '@/components/Section/Section.jsx';
 import PlanesList from "@/components/PlanesList/PlanesList"
 import { Filter } from '../Filter/Filter';
 import { Sorter } from '../Sorter/Sorter';
+import { ScaleSelection } from '../ScaleSelection/ScaleSelection';
 
 import { arrOfModels } from '@/utils';
 // import planes from '@/json/planes.json';
@@ -35,8 +36,9 @@ export class App extends Component {
         backgroundColor: "green",
         activeButton: "all",
         sortedAircraftsArray: aircrafts,
-        isArraySorted: false,
-        clearInputCounter: 0
+        isArraySorted: [0, 0],
+        clearInputCounter: 0,
+        isScaleSorted: false
     };
 
     //! 2.localStorage - Створення запису в localStorage під час першого запуску якщо його немає
@@ -173,8 +175,8 @@ export class App extends Component {
                     // } else {
                     //     this.setState({isArrayEmpty: false});
                     // }
-                    if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
-                    else { this.setState({ isArraySorted: false }); }
+                    if (inputSearchValue != "") { this.setState((prev) => ({ isArraySorted: prev.isArraySorted[0] = 1 })); }
+                    else { this.setState((prev) => ({ isArraySorted: prev.isArraySorted[0] = 0 })); }
                 })
         } else {
             this.setState((prevState) => ({
@@ -210,8 +212,8 @@ export class App extends Component {
                     // } else {
                     //     this.setState({isArrayEmpty: false});
                     // }
-                    if (inputSearchValue != "") { this.setState({ isArraySorted: true }) }
-                    else { this.setState({ isArraySorted: false }); }
+                    if (inputSearchValue != "") { this.setState((prev) => ({ isArraySorted: prev.isArraySorted[0] = 1 })); }
+                    else { this.setState((prev) => ({ isArraySorted: prev.isArraySorted[0] = 0 })); }
                 })
         }
     }
@@ -240,6 +242,26 @@ export class App extends Component {
         }
     }
 
+    appHandleChangeScale = (value) => {
+        console.log(value);
+        if (value === "all") {
+            this.setState((prev) => ({sortedAircraftsArray: this.state.aircraftsArray, isScaleSorted: false, isArraySorted: prev.isArraySorted[1] = 0}, () => console.log(this.state.sortedAircraftsArray))); 
+            return;
+        }
+        value = Number(value);
+        if (!(typeof value === 'number' && Number.isFinite(value))) return;
+
+        if (this.state.isScaleSorted) {
+            this.setState({sortedAircraftsArray: this.state.aircraftsArray, isScaleSorted: false}, () => console.log(this.state.sortedAircraftsArray)); 
+        }
+        this.setState((prevState) => {
+                return { sortedAircraftsArray: prevState.sortedAircraftsArray.filter(item => item.model.scale.includes(value)), isScaleSorted: true, isArraySorted: prevState.isArraySorted[1] = 0 }
+        }, () => {
+            console.log(this.state.sortedAircraftsArray)
+        });
+        
+    }
+
     render() {
         const {
             sortedAircraftsArray,
@@ -265,6 +287,11 @@ export class App extends Component {
 
         return (
             <>
+
+                {title === "Кошик" ? null : <ScaleSelection
+                    onAppHandleChangeScale={this.appHandleChangeScale}
+                />}
+
                 <Filter
                     activeButton={activeButton}
                     boxLength={box.length}

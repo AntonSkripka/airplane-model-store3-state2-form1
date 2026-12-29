@@ -24,6 +24,7 @@
       "end": "1952-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "silver": 540,
         "darkGreen": 580,
@@ -117,6 +118,7 @@
       "end": "now"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "main": 840
       },
@@ -153,15 +155,38 @@
       "end": "now"
     },
     "model": {
+      "scale": [72, 100],
       "colorsPrice": {
-        "main100": 480,
-        "main72": "_820"
+        "main72": 820,
+        "main100": 480
       },
       "actualImages": [
         "/airplane-model-store3-state2-form1/images/planes-actual/j-20-comp-1.jpg",
         "/airplane-model-store3-state2-form1/images/planes-actual/j-20-comp-2.jpg",
         "/airplane-model-store3-state2-form1/images/planes-actual/j-20-comp-3.jpg",
         "/airplane-model-store3-state2-form1/images/planes-actual/j-20-comp-4.jpg"
+      ],
+      "actualFullImages": [
+        "https://lh3.googleusercontent.com/pw/AP1GczN8Gaq_fw2l8hkdzp2Bzj7IoKbuTaDZbKtagGjUsQOwaLwUW-ojqYTAOqoCtEBlySBv5phh6q5Sdspj8t_mdjSivK71WHpdCvjwgKKhL8sQvGSKrc-sCAwWjf4e4tkehK7xWwdAFQBkfRA_4y_gdkgx=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPOp79qwGPxG87sAceL0aWWAfdvVceEBjljo39fZ7g8GtVoE3kPenYWSlSG-u5amkckBPGLXo2WrPq4dpMW1spqs5d5uGKIpp3sYJu14P49IHEEm0-e9UzaZY9VluHXcUrfXuVkqjFv_EgI4c054Dkc=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczOekKZ67dgbA2VrPrfM65lOXtqNef_UiTcEvbNFIYQafR7XDPXCohHahmTOZF2ipusCr2uocuaAtQ0FRA_-tFMYIfQTOTgYuv9jPTOLPOfJA9HObqxZdb-lc09pFapwjjQpqVmtmX2vayDowTNvMBAZ=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPbuSBFbiJMEQl-iBsBAReQwg1kBsFhJ6zwJotySSlsyQ2v3TUJ56ribi5qIFV1jFEwL6hT6JujD4RUHUQq3qlV7GVPSgsJR3XObukPav4dIeajUigTY_MPoYtW82DbIcSfIY3jXs3F9CFeCkjn2k_o=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczP4XAdAf6FJlyDqDTcYQ27DAm362ftm1d3OPJZNX_odsuhcfjLpYhyJW394jdqJAQdvcYRWT_PGzFzbNNlfltMe7FWiB7hizAJcENBdmKSXTtfaWUjIxaETMaLVRMUBXz13iCkZIVS4gzVPUwhW9jen=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczOc4_ve_RmgxpXq5b1x793Five4linfnZLdfsLzS2Um6WtbwBgo-3QItmKJZryBRzD-eW6lo0O-v4pHZt6cw42WW1rCtEEsp1lz4NogdZJjS9LuuGPgHR_t_XCC3BTZNYVO3DBY9BW-AeolS-k7cwoi=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczNiXWN8FlFCP_KljN9T2gEMc1l7MbbHOUlnEyRKP_upa-Ok-ayX1eCBJ8aG34_E6-QwUXzaNW6h8b2jpovam1Ib07-rjmCS-ZDcGLGTkckBUh6Y2Ig1JubbCuTnz5msjzgnIyJLikEMVIPEEuxz4b0s=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczNRwlkDHb_NTINDNyeilSX-UInSOm9gVTDW-bQ0cc3r8IsALTS1rMKEkGgtyhnYG0nUk1O15M3R-wwdOo1FlvTGQpN0jDpVXQGKEq3R8_0EiV2FsXz92-BuJgfGi_XjyqY80qTOe5nQ7_i0CGz2bsEb=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczObJ-nyL6tAv_0KCJGVaC5WJSzkuzfBnxDOvzcDS-AgMqFI-JTNqnqrCvSquq0uhSGq9A_Sxmr3W4Iq0Za3xlvJsjCQS1TBXp5ISyMmBBvtQiRUh_1u1GCQus_PPDtE2XG78KuHsk5MdrTFaRCy299x=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczOcjgf1zZsC7iUpt8GtvAFZ0XXk8gesLAnIRWEDQdwGpxvs7jaco0zdjQCMAvbsEG4eLuis_HfakHI2mtr-BMoJ5G2HojwoZzfGUyu9lqBeQAOv8F9J8FlVPAmfbEtYXINxdPuYItJ8cuqPaHX0W9VH=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPsBr49FeV7nPtrAXhje4BLYAvMGilzex-nalPlymZvS_FlG_yXTAeGW_t18FjYp7cwWmIuxQ-gF2L7J2r_-hkf8dVDrnODES-PDgLaPCiQZyOsuWfqYhRU8kMF2ivd4V1MSgb3hyn02RKZb7Qov4Hv=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczMut3l6NvUtyRJNqHUZ5eyhI-gkJR9Emu5QPyPt4zTwMvA-C1KqijKM1XISDJ7zRdzi1ijwMax23PqKjUMSzKIO3ZIR0Uq3BZG0AREbwDYr_g86mbwzQJeeOmsZsDFTCwz1dpwcDDOZstKF4VkF61vD=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczMdLN9imYVxyFexbzRU3rbM9IJXOUojuxRQ6sAjU1C6M46KPv7WuS1Qil5hyNOrI5bqyDkrzyHwOi3qfXOO6j7l62mRaQvWlL_zM7SBcvRO5wDfF5YrOlFuFT0njTCfiKbZMnbyC3Mu5ZIOEJ3T-Hn-=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPcKKjSKFvSoRIuCP-ii1VErjDTf0w2uldurKA6GkuteXXpoO5cxxYlSrhvhLf1JrSc8nIwHydEBBaOLZF7mfQ_LuXAFtuDhVSn50E9PwjjlVWcl5f-s0KokvcfSqJLhBLVt9kaj90JpNOfh90Yl-jd=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPb9iEg_XATvWIORi6cSzayB7rFref2gF7aAcZIbyHmo2e6G0H0ZbqWU3yUIZR6oEjgvg-Cy13LM16Sx9pN-Tk6erujGRU6oSfcU-3Aim6wfHSkeG3iLQOD_QFx22CAx9ggr_0YJH2xzgi0o9Nu0qll=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczN8tQXJNhFU-CA2MsiiP_8uLmiDyI_aETpzaM5Kik7KML6FRrEKCGlgq_QUB5fkOV3GHMh_-pX6ROL93z8BrjIseBHpikyG2eCnCR9OTR6UX3Lv8S3oFlz2MJZKrflMABSPKE75pLjs-ms-0ZarOpTZ=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczPx5-2ya0N2DLWG6_84bYIwBuAwleBEwGhRD8WaugyfHKLvdJdnRgAVNJAPXsujQ_aXB6Y9WONeCOKgxZRyYljGfTp5Q8MIxLP5dWPJDrH2tU6V9SzOde7J49yBa1HEPJrnJQgWc_CS8S3zH36Ab6Ss=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczN2FlH2jMd_U3mKxSsL3RxOncufPtauZQ8fZkrNrg0XDcFEM6cpWmhwHo4wIRbUEea__Es_AFskxkwKJ4QLgtPsULYYCFoULokTX5UKo56CRWBQKgrlLocdwZbJrH9zRPTtGYTWtQzduZ6NrpTNCBWA=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczP5xISbQfOAsrtpNgroRqJ1SXXBSA6-nDsref2vMoGmm8JNpESSSFJ2nIB5lk70BNgEaADt8zXw3ctnNT2Pj47WLpK4DU0w5BoFCawGyIX4huz_OtBQrp8_AOt8p4rfVHUYji9pxM3O_9By5nx-RnaK=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczOhHeRBQdsczXNf1uUpshefJxGh1D16998gzJvspWv6kIx2kyxS5RBtP7jy2R2hptlRuic8tt7dUs6IG6qqZb-s7e9df-fzpke8AlWidHf6AbFMindk528KzmgWyyeeGIfGVsjKhNTvPMh45Cy6RQjn=w2450-h1838-s-no-gm?authuser=0"
       ]
     }
   },
@@ -190,6 +215,7 @@
       "end": "1984-01-01T00:00:00"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "dark": 750,
         "green": 780
@@ -227,6 +253,7 @@
       "end": "2011-01-01T00:00:00"
     },
     "model": {
+      "scale": [100],
       "colorsPrice": {
         "main": 590
       },
@@ -263,6 +290,7 @@
       "end": "2000-01-01T00:00:00"
     },
     "model": {
+      "scale": [200],
       "colorsPrice": {
         "main": 460
       },
@@ -300,6 +328,7 @@
       "end": "now"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "main": 570
         },
@@ -336,6 +365,7 @@
       "end": "2005-01-01T00:00:00"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "rus": 730,
         "ukr": 750
@@ -373,6 +403,7 @@
       "end": "1958-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "green": "_690",
         "black": "_620",
@@ -414,6 +445,7 @@
       "end": "1992-01-01T00:00:00"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "white": 830,
         "black": 850,
@@ -452,6 +484,7 @@
       "end": "now"
     },
     "model": {
+      "scale": [72],
       "colorsPrice": {
         "main": 670
       },
@@ -488,6 +521,7 @@
       "end": "1959-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "61035": 0,
         "61036": 0,
@@ -528,6 +562,7 @@
       "end": "1930-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "skyBlue": 1040,
         "grey": 0,
@@ -567,6 +602,7 @@
       "end": "now"
     },
     "model": {
+      "scale": [144],
       "colorsPrice": {
         "main": 370
       },
@@ -603,6 +639,7 @@
       "end": "1944-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "61028": 0,
         "61029": 1200,
@@ -643,6 +680,7 @@
       "end": "1936-01-01T00:00:00"
     },
     "model": {
+      "scale": [60],
       "colorsPrice": {
         "darkKhaki": 830,
         "armyGreen": 0,
@@ -684,6 +722,7 @@
       "end": "1951-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "white": 0,
         "silverlLight": 0,
@@ -767,6 +806,7 @@
       "end": "1949-01-01T00:00:00"
     },
     "model": {
+      "scale": [48],
       "colorsPrice": {
         "silverlLight": 0,
         "silverlDark": "_800",
@@ -778,6 +818,56 @@
         "/airplane-model-store3-state2-form1/images/planes-actual/f-82-comp-2.jpg",
         "/airplane-model-store3-state2-form1/images/planes-actual/f-82-comp-3.jpg",
         "/airplane-model-store3-state2-form1/images/planes-actual/f-82-comp-4.jpg"
+      ]
+    }
+  },
+  {
+    "id": "0019",
+    "aircraftType": "plane",
+    "name": {
+      "brief": "YF-23",
+      "full": "Northrop/McDonnell Douglas YF-23",
+      "nickname": "PAV-1: Чорна вдова II («Black Widow II») або Павук («Spider»), PAV-2: Сірий привид («Gray Ghost»)"
+    },
+    "info": {
+      "year": 1989,
+      "countries": ["США"],
+      "type": "Прототип багатоцільового винищувача п'ятого покоління",
+      "price": "~$35–80 млн",
+      "description": "Прототип YF-23 розроблявся з урахуванням вимог ПС США до підвищеної бойової живучості, малопомітності, можливостям польоту на надзвуковій швидкості без використання форсажу і простоті обслуговування. Першочерговим завданням було зниження помітності радіолокації літака. Всього було побудовано два літаки — PAV-1: «Black Widow II» («Чорна вдова II») або ж неофіційна назва «Spider» («Павук») та PAV-2: «Gray Ghost» («Сірий привид»). Прототип YF-23 програв у конкурсі YF-22, який у 2005 році надійшов на озброєння ПС США"
+    },
+    "url": {
+      "wikipedia": "https://ru.wikipedia.org/wiki/Northrop/McDonnell_Douglas_YF-23",
+      "main": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Northrop_YF-23_DFRC.jpg",
+      "promotional": "https://lh3.googleusercontent.com/pw/AP1GczMyVtbcrvGChAb4XMmAkP4AiLlVqBc3mQNVafkFxSL7lXsDu-0qu3LNV2-3cMn69gjkKZBuQO1Kp2eMyZDlI-cYxZuha524SBY1zVODOGstdvsdwFKVpIzEsrXuA1XnIyX2yHXoTphzIvpqSQuamjnz=w1333-h1254-s-no-gm?authuser=0"
+    },
+    "manufacturing": {
+      "start": "1989-01-01T00:00:00",
+      "end": "1990-01-01T00:00:00"
+    },
+    "model": {
+      "scale": [72],
+      "colorsPrice": {
+        "main": 910
+      },
+      "actualImages": [
+        "/airplane-model-store3-state2-form1/images/planes-actual/yf-23-comp-1.jpg",
+        "/airplane-model-store3-state2-form1/images/planes-actual/yf-23-comp-2.jpg",
+        "/airplane-model-store3-state2-form1/images/planes-actual/yf-23-comp-3.jpg",
+        "/airplane-model-store3-state2-form1/images/planes-actual/yf-23-comp-4.jpg"
+      ],
+      "actualFullImages": [
+        "https://lh3.googleusercontent.com/pw/AP1GczPhfYcxus7U75oiK6kMwOcK5UV5YO-9N4Yf9cqzrz68GWuCgluDRW1twaTtFQGp543w7w9QWxWZFY0dHH2w1D9zwcbl8oZeK5hmtnSJu93T1u3z16dyVAc1NI-Yvkghq0oimYtgeOB4UShV0gvsgDEU=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczM6GGy0L2vSou4aNb8HPV2_Zkrl0nYI9fizpsh8pAKoaGHWJwhGZwOfsnp07SO9IMchCyu0JwdPRA7wu-cugTi15MaryIsFwJi9_7nc8FJ-4wVoCUJi23msc1GCgVhpb04qPc0QW0X-2jNbauPDMdCF=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczO-JWhxcqnHhZG1D5jU9vw3lyIRAe4QMh3BpZOUbTuU_0gNgIRMcK5EPw6XTbueChLbVEP91NWZ0COjKJosOGGhM6ZHD_9uUOClHe15iscNtwmOaLGyDb53AEWVYuYpF0PEPyWm6_N-FHpjruqudVMe=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczOwA_xG2NknuHm4sziKdS64IorlnHUY81FeM0vstJF7zE7vRD9IP5iOPURuEbEKFD9G5pxKRph7mGBBG0-x7xiC0Sbm-uviJ18iuMVN31XLEhv2zYR2x2bDXMfN1O7aks4iuxunAB3YfQt9IonJpAHL=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczMomhCkYAFx-B5ZWb0XTLWSpI1naVRPn31Y0HFBpAhU4gzjf3ow9ZdSzCw4GmS6xFgwBKLvRHgvLwuPzj9H9t6bdA6hyRb3Ms2gDPqOeQ2KKpx06niwZraj18G9eNbp879szUN3-LH24efWtG5JwRC6=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczMR_0lM4emOoLRQZVwWCsN4A8Hfd8ddchk6PLLw8gSJDxyB9PAcr4j7SKhvnK6g51ezYQwu002Pt0d20GtxLvk7dwCx2pXOzbil164yvRwA_PWtvJo6o4fXUV1MgqdnkjLpNbHjhcR1co1C55x-1yp9=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczNYQGa1OXMZFiHrg7g9XHpWZPrT4GrmB12bWB6D-k7p3MoEDlSC1E3gv3K8f9CfxrVoXyz_zK88NhVAy4Vmt_SQgXbIEKiaU8hR6GpQmL6N0r7fOa6vLECtqsrV44EpfTmnMUp7tIInRK7UP-ZXLAZv=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczMUEE4v6CkZBR2ZnI_rl_EH5N2RND4aDNtqVHXkNzAA4VX9719P4uujY1uEhU-n7ljyUHiAJ0VClpkw1MhI_ocJ-lT2B3rz12-DzqEsg7NSqI8zbOUNk7vfIrGT6VS8GsA7Z4BXK0EJsadb7r9atBej=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczNkb6kWzzaVl_RKoTEoKAoZRwYYupArd8tbSC5TP9kFUCazzGOmdGPpwg7pp3rBN0WyaKprrDXDEHA9Ycr6QguCkRBIMiwS1W3JdPe2dMv4h5pTRAcXVstwDABEt-LLMtu-kuS6OxA6hck6PiB1KVzA=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczND6VGEzBrTh3YmRV4Jbtl3_XGnu9KAdSZhz8xNWvKCgsWT8Nkoh8AU9cHKIjPAWbviIiLN7wLqpMQWdZs_-lt-swHRdzNiz_EC0ztfb39VKKLtaWUlOO1CbDyg8shQiwk1hC1-H6oUgb5TY6HIINJ0=w2450-h1838-s-no-gm?authuser=0",
+        "https://lh3.googleusercontent.com/pw/AP1GczM9q-QwnsYWt3byp582HWCywr904EqlPZitUOYBM-1VB8lbd4jPMZoJ-9RXRuNnancTHqw2-KGC_il04pp0svAJ4kMm4loVjUqNweJ2gF89v6D9VpV4WAYZYRUPp8wWlLF87BKsjSKD7a5O-6yKHJWV=w2450-h1838-s-no-gm?authuser=0"
       ]
     }
   }
